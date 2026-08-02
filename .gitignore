@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+target/
+.idea/
+*.iml
+
+uploads/
+
+*.log
+
+application-local.properties

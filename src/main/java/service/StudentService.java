@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class StudentService {
@@ -56,6 +58,30 @@ public class StudentService {
         }
 
         return "Student Not Found";
+    }
+    public List<Student> getStudentsByCgpa(Double cgpa) {
+
+        return studentRepository.findByCgpaGreaterThanEqual(cgpa);
+    }
+
+    public List<Student> getStudentsBySkill(String skill) {
+
+        return studentRepository.findBySkillsContainingIgnoreCase(skill);
+    }
+
+    public List<Student> getStudentsByName(String name) {
+
+        return studentRepository.findByStudentNameContainingIgnoreCase(name);
+    }
+
+    public List<Student> getStudentsByGender(String gender) {
+
+        return studentRepository.findByGenderIgnoreCase(gender);
+    }
+    public Page<Student> getStudents(Pageable pageable) {
+
+        return studentRepository.findAll(pageable);
+
     }
 
 }

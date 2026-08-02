@@ -10,4 +10,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     Optional<Student> findByRegistrationNumber(String registrationNumber);
     List<Student> findByCgpaGreaterThanEqual(Double cgpa);
+    List<Student> findBySkillsContainingIgnoreCase(String skill);
+
+    List<Student> findByStudentNameContainingIgnoreCase(String name);
+
+    List<Student> findByGenderIgnoreCase(String gender);
 }

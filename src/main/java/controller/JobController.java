@@ -45,5 +45,11 @@ public class JobController {
     public String deleteJob(@PathVariable Long id) {
         return jobService.deleteJob(id);
     }
+    // Eligible Jobs by CGPA
+    @GetMapping("/eligible")
+    public List<Job> getEligibleJobs(@RequestParam Double cgpa) {
+
+        return jobService.getEligibleJobs(cgpa);
+    }
 
 }

@@ -61,5 +61,10 @@ public class JobService {
 
         return "Job deleted successfully.";
     }
+    // Get jobs eligible for a student's CGPA
+    public List<Job> getEligibleJobs(Double cgpa) {
+
+        return jobRepository.findByMinimumCgpaLessThanEqual(cgpa);
+    }
 
 }

@@ -22,6 +22,7 @@ public class Student {
     private String dateOfBirth;
     private String phoneNumber;
     private String address;
+    private String resumePath;
 
     public Student() {
     }
@@ -96,5 +97,12 @@ public class Student {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+    public String getResumePath() {
+        return resumePath;
+    }
+
+    public void setResumePath(String resumePath) {
+        this.resumePath = resumePath;
     }
 }
